@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제15과 컴퓨터 인터넷 단어 - 韓語單字特訓</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Noto Sans KR"', 'Inter', 'sans-serif'],
+            kr: ['"Noto Sans KR"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            },
+            accent: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#0d9488',
+              600: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 3D 單字卡翻轉效果 */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-flipped {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* 細緻捲軸樣式 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3">
+      <!-- 標題與進度列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">
+            15과
+          </span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+              제15과 컴퓨터 인터넷 단어 <span class="text-indigo-600 font-semibold">- 韓語單字特訓</span>
+            </h1>
+            <p class="text-xs text-slate-500">
+              共 89 個單字・支援考中文/考韓語、雙語是非題與韓文拼寫
+            </p>
+          </div>
+        </div>
+
+        <!-- 掌握進度徽章 -->
+        <div class="flex items-center gap-2">
+          <div class="bg-teal-50 border border-teal-200 text-teal-800 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5">
+            <span>已掌握</span>
+            <span id="masteredCountBadge" class="font-bold text-teal-700">0 / 89</span>
+          </div>
+          <button
+            id="resetProgressBtn"
+            type="button"
+            title="重設學習進度與測驗紀錄"
+            class="text-xs px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer"
+          >
+            重設紀錄
+          </button>
+        </div>
+      </div>
+
+      <!-- 考向切換 & 題型模式切換列 -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 pt-1 border-t border-slate-100">
+        <!-- 考向切換 (Direction Mode) -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 shrink-0">考向切換：</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80 w-full sm:w-auto">
+            <button
+              id="dirKo2ZhBtn"
+              type="button"
+              class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs"
+            >
+              考中文 <span class="opacity-85 font-normal">(看韓文猜中文)</span>
+            </button>
+            <button
+              id="dirZh2KoBtn"
+              type="button"
+              class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              考韓語 <span class="opacity-85 font-normal">(看中文猜韓文)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 題型模式 (Activity Modes) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0">
+          <button
+            data-mode="flashcard"
+            type="button"
+            class="mode-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap cursor-pointer bg-teal-600 text-white border-teal-600 shadow-xs"
+          >
+            單字卡 (Flashcards)
+          </button>
+          <button
+            data-mode="tf"
+            type="button"
+            class="mode-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+          >
+            雙語是非題 (O/X)
+          </button>
+          <button
+            data-mode="typing"
+            type="button"
+            class="mode-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+          >
+            填寫韓語 (Typing)
+          </button>
+          <button
+            data-mode="list"
+            type="button"
+            class="mode-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+          >
+            單字總覽 (89詞)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- 系統訊息提示列（取代 alert） -->
+    <div id="toastMessage" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-indigo-900 text-white text-xs sm:text-sm font-medium shadow-md flex items-center justify-between">
+      <span id="toastText"></span>
+      <button id="toastCloseBtn" type="button" class="ml-3 text-indigo-200 hover:text-white cursor-pointer">✕</button>
+    </div>
+
+    <!-- ==================== 1. 單字卡模式 ==================== -->
+    <section id="section-flashcard" class="space-y-5">
+      <!-- 卡片頂部工具列 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-2xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-semibold text-slate-500">卡片進度：</span>
+          <span id="cardIndexText" class="text-sm font-bold text-indigo-700">1 / 89</span>
+          <span id="cardStatusBadge" class="ml-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+            未標記
+          </span>
+          <label class="ml-2 inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none">
+            <input id="onlyUnmasteredCheck" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <span>僅複習未掌握單字</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="shuffleCardsBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            🔀 洗牌
+          </button>
+          <button
+            id="jumpFirstBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            回到第 1 張
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D 翻轉單字卡本體 -->
+      <div class="perspective-1200 w-full max-w-2xl mx-auto">
+        <div id="flashcardInner" class="preserve-3d relative w-full min-h-[320px] sm:min-h-[350px] cursor-pointer">
+          <!-- 正面 -->
+          <div
+            id="cardFront"
+            class="backface-hidden bg-white rounded-3xl border-2 border-slate-200/90 shadow-lg p-6 sm:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[350px] hover:border-indigo-300 transition"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span id="cardNumTag" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+                #1
+              </span>
+              <span id="cardFrontRoleTag" class="text-xs font-semibold text-slate-400">
+                韓文題目・點擊卡片翻面
+              </span>
+            </div>
+
+            <div class="my-auto text-center py-6">
+              <div id="cardFrontText" class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight break-words leading-snug">
+                무선 연결
+              </div>
+              <div id="cardFrontSub" class="mt-3 text-xs sm:text-sm text-slate-400">
+                點擊卡片查看中文意思（快捷鍵：Space）
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <button
+                id="speakFrontBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition cursor-pointer"
+              >
+                <span>🔊 發音 (ko-KR)</span>
+              </button>
+              <span class="text-xs text-slate-400">按 Space 翻面</span>
+            </div>
+          </div>
+
+          <!-- 背面 -->
+          <div
+            id="cardBack"
+            class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-3xl border-2 border-indigo-800 shadow-xl p-6 sm:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[350px]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span id="cardBackNumTag" class="px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-bold">
+                #1・解答
+              </span>
+              <span id="cardBackRoleTag" class="text-xs font-semibold text-indigo-200">
+                中文釋義與韓文對照
+              </span>
+            </div>
+
+            <div class="my-auto text-center py-4 space-y-3">
+              <div id="cardBackMainText" class="text-2xl sm:text-4xl font-bold text-teal-300 leading-snug">
+                無線連結
+              </div>
+              <div id="cardBackSecondaryText" class="text-lg sm:text-2xl font-medium text-white/90 font-kr">
+                무선 연결
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-white/15">
+              <button
+                id="speakBackBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer"
+              >
+                <span>🔊 聆聽韓文發音</span>
+              </button>
+              <button
+                id="flipBackBtn"
+                type="button"
+                class="text-xs text-indigo-200 hover:text-white underline cursor-pointer"
+              >
+                翻回正面
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單字卡下方操作列 -->
+      <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button
+            id="prevCardBtn"
+            type="button"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-2xs transition cursor-pointer"
+          >
+            ← 上一張
+          </button>
+          <button
+            id="nextCardBtn"
+            type="button"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            下一張 →
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button
+            id="markReviewBtn"
+            type="button"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-sm font-semibold transition cursor-pointer"
+          >
+            📌 需複習
+          </button>
+          <button
+            id="markMasteredBtn"
+            type="button"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            ✓ 已掌握
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 雙語是非題模式 ==================== -->
+    <section id="section-tf" class="hidden space-y-5">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-md p-6 sm:p-8 space-y-6">
+        <!-- 雙語標題與戰績 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+              OX 퀴즈 <span class="text-indigo-600">/ 雙語是非題</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              일치 여부 확인 / 判斷韓文與中文配對是否正確
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700">
+              정답 / 答對：<span id="tfScoreText">0</span> / <span id="tfTotalText">0</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-amber-50 text-amber-700">
+              연속 / 連續：<span id="tfStreakText">0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 是非題配對顯示區 -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5 sm:p-7 text-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+            <span id="tfDirectionBadge">考中文模式・配對檢核</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              한국어 / 韓文單字
+            </div>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="tfKoreanWord" class="text-2xl sm:text-4xl font-bold text-slate-900 font-kr">
+                무선 연결
+              </span>
+              <button
+                id="tfSpeakBtn"
+                type="button"
+                title="聆聽韓文發音"
+                class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-semibold transition cursor-pointer"
+              >
+                🔊 發音
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 text-slate-400 text-xs font-semibold">
+            <span class="h-px w-12 bg-slate-200"></span>
+            <span>의미 / 中文釋義</span>
+            <span class="h-px w-12 bg-slate-200"></span>
+          </div>
+
+          <div>
+            <div id="tfChineseMeaning" class="text-xl sm:text-3xl font-bold text-indigo-700">
+              無線連結
+            </div>
+          </div>
+        </div>
+
+        <!-- 雙語 O / X 作答按鈕 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button
+            id="tfTrueBtn"
+            type="button"
+            class="group py-4 px-5 rounded-2xl border-2 border-teal-200 bg-teal-50/70 hover:bg-teal-600 hover:border-teal-600 hover:text-white text-teal-900 font-bold transition flex flex-col items-center justify-center gap-1 cursor-pointer shadow-2xs"
+          >
+            <span class="text-2xl">⭕</span>
+            <span class="text-sm sm:text-base">맞아요 / 正確 (O)</span>
+            <span class="text-[11px] opacity-75 font-normal">快捷鍵：O 或 1</span>
+          </button>
+
+          <button
+            id="tfFalseBtn"
+            type="button"
+            class="group py-4 px-5 rounded-2xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-600 hover:border-rose-600 hover:text-white text-rose-900 font-bold transition flex flex-col items-center justify-center gap-1 cursor-pointer shadow-2xs"
+          >
+            <span class="text-2xl">❌</span>
+            <span class="text-sm sm:text-base">틀려요 / 錯誤 (X)</span>
+            <span class="text-[11px] opacity-75 font-normal">快捷鍵：X 或 2</span>
+          </button>
+        </div>
+
+        <!-- 雙語作答回饋區 -->
+        <div id="tfFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border space-y-2">
+          <div id="tfFeedbackTitle" class="font-bold text-base"></div>
+          <div id="tfFeedbackDetail" class="text-sm leading-relaxed"></div>
+          <div class="pt-2 flex justify-end">
+            <button
+              id="tfNextBtn"
+              type="button"
+              class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              다음 문제 / 下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 填寫韓語模式 ==================== -->
+    <section id="section-typing" class="hidden space-y-5">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-md p-6 sm:p-8 space-y-6">
+        <!-- 標題與統計 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+              填寫韓語測驗 <span class="text-teal-600">(Korean Typing)</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              根據中文釋義輸入對應的韓文單字或片語，按 Enter 可送出或前往下一題
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-full bg-teal-50 text-teal-700">
+              正確率：<span id="typingCorrectCount">0</span> / <span id="typingAttemptCount">0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 題目顯示區 -->
+        <div class="bg-gradient-to-br from-slate-50 to-indigo-50/50 rounded-2xl border border-slate-200/80 p-6 text-center space-y-3">
+          <div class="flex items-center justify-center gap-2">
+            <span id="typingWordIdTag" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">
+              單字 #1
+            </span>
+            <button
+              id="typingHintBtn"
+              type="button"
+              class="px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-semibold transition cursor-pointer"
+            >
+              💡 顯示字數與首字提示
+            </button>
+          </div>
+
+          <div id="typingPromptChinese" class="text-2xl sm:text-4xl font-bold text-slate-900 pt-1">
+            無線連結
+          </div>
+
+          <div id="typingHintText" class="hidden text-xs sm:text-sm font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 inline-block">
+          </div>
+        </div>
+
+        <!-- 輸入框與常用標點/空白輔助 -->
+        <div class="space-y-3">
+          <label for="typingInput" class="block text-xs font-semibold text-slate-600">
+            請輸入韓文（한국어 입력）：
+          </label>
+          <input
+            id="typingInput"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="例如：무선 연결"
+            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-lg sm:text-xl font-kr font-medium text-slate-900 bg-white transition"
+          />
+
+          <!-- 輔助小工具：插入空白、清空 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5">
+              <span class="text-slate-400">快速輔助：</span>
+              <button
+                id="insertSpaceBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer"
+              >
+                ␣ 插入空格
+              </button>
+              <button
+                id="clearTypingBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer"
+              >
+                清除輸入
+              </button>
+            </div>
+            <span class="text-slate-400">系統會自動忽略前後多餘空白</span>
+          </div>
+        </div>
+
+        <!-- 送出與跳題按鈕 -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="typingCheckBtn"
+            type="button"
+            class="flex-1 py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            送出答案 (Check)
+          </button>
+          <button
+            id="typingSkipBtn"
+            type="button"
+            class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer"
+          >
+            換一題
+          </button>
+        </div>
+
+        <!-- 批改與對照回饋 -->
+        <div id="typingFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div id="typingFeedbackStatus" class="font-bold text-base"></div>
+            <button
+              id="typingSpeakAnswerBtn"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-white/90 hover:bg-white border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition cursor-pointer"
+            >
+              🔊 聽正確發音
+            </button>
+          </div>
+
+          <div class="bg-white/80 rounded-xl p-3.5 border border-black/5 space-y-1.5 text-sm">
+            <div>
+              <span class="text-slate-500">正確韓文：</span>
+              <span id="typingCorrectAnswer" class="font-kr font-bold text-lg text-slate-900"></span>
+            </div>
+            <div>
+              <span class="text-slate-500">你的輸入：</span>
+              <span id="typingUserAnswerDisplay" class="font-kr font-semibold"></span>
+            </div>
+            <div>
+              <span class="text-slate-500">中文釋義：</span>
+              <span id="typingMeaningDisplay" class="font-medium text-indigo-800"></span>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              id="typingNextBtn"
+              type="button"
+              class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 單字總覽模式 (89詞) ==================== -->
+    <section id="section-list" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">
+            第 15 課完整單字表（共 89 詞）
+          </h2>
+          <p class="text-xs text-slate-500">
+            可搜尋韓文、中文或編號，點擊單字卡項目即可聆聽發音或跳至單字卡練習
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+          <input
+            id="vocabSearchInput"
+            type="text"
+            placeholder="搜尋韓文、中文或編號..."
+            class="px-3.5 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm w-full sm:w-60"
+          />
+          <select
+            id="vocabFilterSelect"
+            class="px-3 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm bg-white text-slate-700"
+          >
+            <option value="all">全部單字 (89)</option>
+            <option value="mastered">僅已掌握</option>
+            <option value="review">僅需複習</option>
+            <option value="unmarked">尚未標記</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="vocabListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- 由 JavaScript 動態渲染 89 筆單字 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾說明 -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>제15과 컴퓨터 인터넷 단어・韓語單字特訓網頁版</span>
+      <span>快捷鍵：Space 翻面 ｜ ← / → 切卡 ｜ O / X 答是非題</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 第 15 課完整 89 筆單字資料 (1151216.xlsx - 第15課單字)
+    // =========================================================================
+    const VOCABULARY = [
+      { id: 1, ko: "무선 연결", zh: "無線連結" },
+      { id: 2, ko: "인터넷 접속", zh: "網路連線" },
+      { id: 3, ko: "노트북", zh: "筆記型電腦" },
+      { id: 4, ko: "설정", zh: "設定" },
+      { id: 5, ko: "아이디", zh: "帳號、用戶名稱" },
+      { id: 6, ko: "서버", zh: "伺服器" },
+      { id: 7, ko: "유선 인터넷", zh: "有限網路、乙太網路" },
+      { id: 8, ko: "선", zh: "線" },
+      { id: 9, ko: "화면", zh: "畫面、螢幕" },
+      { id: 10, ko: "새 창", zh: "新視窗" },
+      { id: 11, ko: "폴더", zh: "文件夾、資料夾" },
+      { id: 12, ko: "마우스", zh: "滑鼠" },
+      { id: 13, ko: "누르다", zh: "按、壓" },
+      { id: 14, ko: "클릭하다", zh: "點選、點取" },
+      { id: 15, ko: "바탕 화면", zh: "電腦桌面" },
+      { id: 16, ko: "붙여넣기", zh: "貼上" },
+      { id: 17, ko: "복사", zh: "複製" },
+      { id: 18, ko: "날벼락", zh: "晴天霹靂" },
+      { id: 19, ko: "실행하다", zh: "實行、執行" },
+      { id: 20, ko: "하늘이 노랗다", zh: "眼前一片黑暗、頭暈眼花" },
+      { id: 21, ko: "자초지종", zh: "自始至終、從頭到尾" },
+      { id: 22, ko: "다짜고짜", zh: "不由分說、不分青紅皂白" },
+      { id: 23, ko: "파일이 날아가다", zh: "檔案遺失" },
+      { id: 24, ko: "확장자", zh: "副檔名" },
+      { id: 25, ko: "호들갑을 떨다", zh: "輕浮、胡鬧" },
+      { id: 26, ko: "안도의 한숨", zh: "鬆了一口氣" },
+      { id: 27, ko: "십년감수하다", zh: "折壽十年" },
+      { id: 28, ko: "무선 인터넷", zh: "無線網路" },
+      { id: 29, ko: "인터넷에 접속하다", zh: "連線網路" },
+      { id: 30, ko: "인터넷을 연결하다", zh: "連結網路" },
+      { id: 31, ko: "인터넷 연결이 끊기다", zh: "網路連結中斷" },
+      { id: 32, ko: "인터넷 접속이 불량하다", zh: "網路連結不順" },
+      { id: 33, ko: "인터넷 속도가 느리다", zh: "網速慢" },
+      { id: 34, ko: "아이디를 신청하다", zh: "申請帳號" },
+      { id: 35, ko: "아이디를 변경하다", zh: "變更帳號" },
+      { id: 36, ko: "아이피를 받다", zh: "獲取IP位置" },
+      { id: 37, ko: "이동식 디스크", zh: "可攜式存取裝置" },
+      { id: 38, ko: "외장 하드", zh: "外接硬碟" },
+      { id: 39, ko: "내 폴더", zh: "我的資料夾" },
+      { id: 40, ko: "공유 폴더", zh: "共享資料夾" },
+      { id: 41, ko: "삭제하다", zh: "刪除" },
+      { id: 42, ko: "저장하다", zh: "儲存" },
+      { id: 43, ko: "파일을 깔아 놓다", zh: "安裝檔案" },
+      { id: 44, ko: "파일을 지우다", zh: "刪除檔案" },
+      { id: 45, ko: "복사하다", zh: "複製" },
+      { id: 46, ko: "CD/DVD로 굽다", zh: "燒錄成CD/DVD" },
+      { id: 47, ko: "압축하다", zh: "壓縮" },
+      { id: 48, ko: "첨부하다", zh: "附加、加上" },
+      { id: 49, ko: "신호가 약하다", zh: "信號微弱" },
+      { id: 50, ko: "오류 메시지가 뜨다", zh: "跳出錯誤訊息" },
+      { id: 51, ko: "설치되다", zh: "安裝、設置" },
+      { id: 52, ko: "컴퓨터 사양", zh: "電腦規格" },
+      { id: 53, ko: "검색창", zh: "檢索欄" },
+      { id: 54, ko: "인터넷 회선", zh: "網路線路" },
+      { id: 55, ko: "결함이 있다", zh: "有缺陷、有問題" },
+      { id: 56, ko: "홈페이지를 개설하다", zh: "設立首頁" },
+      { id: 57, ko: "답글을 달다", zh: "留言、回覆" },
+      { id: 58, ko: "프린터에 용지가 걸리다", zh: "印表機卡紙" },
+      { id: 59, ko: "용지를 빼다", zh: "移除紙張" },
+      { id: 60, ko: "외장 하드를 연결하다", zh: "連結外接硬碟" },
+      { id: 61, ko: "동영상을 재생하다", zh: "播放影片" },
+      { id: 62, ko: "보안 프로그램을 깔다", zh: "安裝防毒軟體" },
+      { id: 63, ko: "보안 프로그램을 설치하다", zh: "安裝防毒軟體" },
+      { id: 64, ko: "영량을 줄이다", zh: "減少（儲存）容量" },
+      { id: 65, ko: "바이러스를 체크하다", zh: "掃毒 =확인하다" },
+      { id: 66, ko: "컴퓨터를 껐다 켜다", zh: "電腦重新啟動" },
+      { id: 67, ko: "컴퓨터가 멈추다", zh: "電腦停住" },
+      { id: 68, ko: "시스템이 중단되다", zh: "系統中斷" },
+      { id: 69, ko: "시스템이 다운되다", zh: "系統當機" },
+      { id: 70, ko: "컴퓨터가 느려지다", zh: "電腦變慢" },
+      { id: 71, ko: "신호가 잘 안 잡히다", zh: "信號收不太到" },
+      { id: 72, ko: "경고 창이 뜨다", zh: "跳出警示窗" },
+      { id: 73, ko: "이메일이 반송되다", zh: "電子郵件被退回" },
+      { id: 74, ko: "완성하다", zh: "完成" },
+      { id: 75, ko: "임시로", zh: "臨時地" },
+      { id: 76, ko: "문서 찾기", zh: "搜尋文件" },
+      { id: 77, ko: "버전", zh: "版本" },
+      { id: 78, ko: "감염되다", zh: "被感染" },
+      { id: 79, ko: "본체", zh: "主機" },
+      { id: 80, ko: "종료되다", zh: "終了、關閉" },
+      { id: 81, ko: "업그레이드", zh: "升級" },
+      { id: 82, ko: "휴지통 열기", zh: "開啟資源回收筒" },
+      { id: 83, ko: "휴지통 비우기", zh: "清理資源回收筒" },
+      { id: 84, ko: "복구하다", zh: "還原、恢復" },
+      { id: 85, ko: "끊김 현상", zh: "斷線的現象" },
+      { id: 86, ko: "노후", zh: "老舊、破舊" },
+      { id: 87, ko: "패치", zh: "修補程序" },
+      { id: 88, ko: "단자", zh: "接頭、插孔" },
+      { id: 89, ko: "해제하다", zh: "解除、移除" }
+    ];
+
+    // =========================================================================
+    // 2. 狀態管理與 localStorage 持久化
+    // =========================================================================
+    const STORAGE_KEY = "kr15_vocab_trainer_v1";
+
+    const defaultState = {
+      direction: "ko2zh", // "ko2zh" (考中文) | "zh2ko" (考韓語)
+      mode: "flashcard", // "flashcard" | "tf" | "typing" | "list"
+      statusMap: {}, // { [id]: "mastered" | "review" }
+      cardOrder: VOCABULARY.map((item) => item.id),
+      cardPos: 0,
+      isFlipped: false,
+      onlyUnmastered: false,
+      tfStats: { score: 0, total: 0, streak: 0 },
+      typingStats: { correct: 0, attempt: 0 }
+    };
+
+    let state = loadState();
+
+    // 暫存當前是非題與填寫題題目
+    let currentTFQuestion = null;
+    let tfAnswered = false;
+
+    let currentTypingWord = null;
+    let typingAnswered = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          statusMap: parsed.statusMap || {},
+          cardOrder:
+            Array.isArray(parsed.cardOrder) && parsed.cardOrder.length === VOCABULARY.length
+              ? parsed.cardOrder
+              : VOCABULARY.map((item) => item.id),
+          tfStats: { ...defaultState.tfStats, ...(parsed.tfStats || {}) },
+          typingStats: { ...defaultState.typingStats, ...(parsed.typingStats || {}) }
+        };
+      } catch (err) {
+        console.warn("讀取儲存進度失敗，使用預設狀態：", err);
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("儲存進度失敗：", err);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastMessage");
+      const text = document.getElementById("toastText");
+      text.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. 韓文語音發音 (Web Speech API ko-KR)
+    // =========================================================================
+    function speakKorean(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("您的瀏覽器不支援語音合成功能（Web Speech API）。");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ko-KR";
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
+        if (koVoice) utter.voice = koVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        console.error("發音播放失敗：", err);
+        showToast("語音播放時發生錯誤，請稍後再試。");
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // =========================================================================
+    // 4. 頂部控制列與進度更新
+    // =========================================================================
+    function updateHeaderUI() {
+      const masteredCount = Object.values(state.statusMap).filter((v) => v === "mastered").length;
+      document.getElementById("masteredCountBadge").textContent = `${masteredCount} / ${VOCABULARY.length}`;
+
+      const dirKoBtn = document.getElementById("dirKo2ZhBtn");
+      const dirZhBtn = document.getElementById("dirZh2KoBtn");
+      if (state.direction === "ko2zh") {
+        dirKoBtn.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs";
+        dirZhBtn.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900";
+      } else {
+        dirZhBtn.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs";
+        dirKoBtn.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900";
+      }
+
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        const isActive = btn.dataset.mode === state.mode;
+        btn.className = isActive
+          ? "mode-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap cursor-pointer bg-teal-600 text-white border-teal-600 shadow-xs"
+          : "mode-tab px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-slate-50";
+      });
+
+      document.getElementById("section-flashcard").classList.toggle("hidden", state.mode !== "flashcard");
+      document.getElementById("section-tf").classList.toggle("hidden", state.mode !== "tf");
+      document.getElementById("section-typing").classList.toggle("hidden", state.mode !== "typing");
+      document.getElementById("section-list").classList.toggle("hidden", state.mode !== "list");
+    }
+
+    function setDirection(newDir) {
+      if (state.direction === newDir) return;
+      state.direction = newDir;
+      state.isFlipped = false;
+      saveState();
+      updateHeaderUI();
+      renderFlashcard();
+      generateTFQuestion();
+      showToast(newDir === "ko2zh" ? "已切換為「考中文（看韓文猜中文）」" : "已切換為「考韓語（看中文猜韓文）」");
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      saveState();
+      updateHeaderUI();
+      if (newMode === "flashcard") {
+        renderFlashcard();
+      } else if (newMode === "tf") {
+        if (!currentTFQuestion) generateTFQuestion();
+        renderTFStats();
+      } else if (newMode === "typing") {
+        if (!currentTypingWord) generateTypingQuestion();
+        renderTypingStats();
+      } else if (newMode === "list") {
+        renderVocabList();
+      }
+    }
+
+    // =========================================================================
+    // 5. 單字卡邏輯
+    // =========================================================================
+    function getActiveCardQueue() {
+      const base = state.cardOrder
+        .map((id) => VOCABULARY.find((v) => v.id === id))
+        .filter(Boolean);
+      if (!state.onlyUnmastered) return base;
+      const filtered = base.filter((item) => state.statusMap[item.id] !== "mastered");
+      return filtered.length > 0 ? filtered : base;
+    }
+
+    function renderFlashcard() {
+      const queue = getActiveCardQueue();
+      if (state.cardPos >= queue.length) {
+        state.cardPos = 0;
+      }
+      if (state.cardPos < 0) {
+        state.cardPos = queue.length - 1;
+      }
+
+      const word = queue[state.cardPos];
+      const inner = document.getElementById("flashcardInner");
+      inner.classList.toggle("is-flipped", state.isFlipped);
+
+      document.getElementById("cardIndexText").textContent = `${state.cardPos + 1} / ${queue.length}`;
+      document.getElementById("onlyUnmasteredCheck").checked = state.onlyUnmastered;
+
+      const status = state.statusMap[word.id];
+      const badge = document.getElementById("cardStatusBadge");
+      if (status === "mastered") {
+        badge.textContent = "✓ 已掌握";
+        badge.className = "ml-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800";
+      } else if (status === "review") {
+        badge.textContent = "📌 需複習";
+        badge.className = "ml-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
+      } else {
+        badge.textContent = "未標記";
+        badge.className = "ml-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600";
+      }
+
+      document.getElementById("cardNumTag").textContent = `#${word.id}`;
+      document.getElementById("cardBackNumTag").textContent = `#${word.id}・解答`;
+
+      if (state.direction === "ko2zh") {
+        document.getElementById("cardFrontRoleTag").textContent = "看韓文猜中文・點擊翻面";
+        document.getElementById("cardFrontText").textContent = word.ko;
+        document.getElementById("cardFrontText").className = "text-3xl sm:text-5xl font-bold text-slate-900 font-kr tracking-tight break-words leading-snug";
+        document.getElementById("cardFrontSub").textContent = "點擊卡片查看中文釋義（快捷鍵：Space）";
+
+        document.getElementById("cardBackRoleTag").textContent = "中文釋義";
+        document.getElementById("cardBackMainText").textContent = word.zh;
+        document.getElementById("cardBackSecondaryText").textContent = `韓文：${word.ko}`;
+      } else {
+        document.getElementById("cardFrontRoleTag").textContent = "看中文猜韓文・點擊翻面";
+        document.getElementById("cardFrontText").textContent = word.zh;
+        document.getElementById("cardFrontText").className = "text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight break-words leading-snug";
+        document.getElementById("cardFrontSub").textContent = "點擊卡片查看韓文答案（快捷鍵：Space）";
+
+        document.getElementById("cardBackRoleTag").textContent = "韓文答案";
+        document.getElementById("cardBackMainText").textContent = word.ko;
+        document.getElementById("cardBackMainText").className = "text-3xl sm:text-5xl font-bold text-teal-300 font-kr leading-snug";
+        document.getElementById("cardBackSecondaryText").textContent = `中文：${word.zh}`;
+      }
+
+      saveState();
+    }
+
+    function flipFlashcard(forceState = null) {
+      state.isFlipped = typeof forceState === "boolean" ? forceState : !state.isFlipped;
+      document.getElementById("flashcardInner").classList.toggle("is-flipped", state.isFlipped);
+      saveState();
+    }
+
+    function nextFlashcard() {
+      const queue = getActiveCardQueue();
+      state.isFlipped = false;
+      state.cardPos = (state.cardPos + 1) % queue.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const queue = getActiveCardQueue();
+      state.isFlipped = false;
+      state.cardPos = (state.cardPos - 1 + queue.length) % queue.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      const arr = [...state.cardOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.cardOrder = arr;
+      state.cardPos = 0;
+      state.isFlipped = false;
+      saveState();
+      renderFlashcard();
+      showToast("已重新洗牌全部 89 張單字卡！");
+    }
+
+    function setCardStatus(status) {
+      const queue = getActiveCardQueue();
+      const word = queue[state.cardPos];
+      if (!word) return;
+      state.statusMap[word.id] = status;
+      saveState();
+      updateHeaderUI();
+      showToast(status === "mastered" ? `已將「${word.ko}」標記為已掌握` : `已將「${word.ko}」加入需複習`);
+      nextFlashcard();
+    }
+
+    // =========================================================================
+    // 6. 雙語是非題邏輯 (Bilingual True/False)
+    // =========================================================================
+    function renderTFStats() {
+      document.getElementById("tfScoreText").textContent = state.tfStats.score;
+      document.getElementById("tfTotalText").textContent = state.tfStats.total;
+      document.getElementById("tfStreakText").textContent = state.tfStats.streak;
+    }
+
+    function generateTFQuestion() {
+      tfAnswered = false;
+      const baseWord = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
+      const isTrue = Math.random() < 0.5;
+
+      let displayedZh = baseWord.zh;
+      if (!isTrue) {
+        let distractor = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
+        while (distractor.id === baseWord.id || distractor.zh === baseWord.zh) {
+          distractor = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
+        }
+        displayedZh = distractor.zh;
+      }
+
+      currentTFQuestion = {
+        word: baseWord,
+        displayedKo: baseWord.ko,
+        displayedZh,
+        isTrue
+      };
+
+      document.getElementById("tfDirectionBadge").textContent =
+        state.direction === "ko2zh"
+          ? "한국어 → 중국어 / 考中文模式"
+          : "중국어 → 한국어 / 考韓語模式";
+      document.getElementById("tfKoreanWord").textContent = currentTFQuestion.displayedKo;
+      document.getElementById("tfChineseMeaning").textContent = currentTFQuestion.displayedZh;
+
+      document.getElementById("tfFeedbackBox").classList.add("hidden");
+      document.getElementById("tfTrueBtn").disabled = false;
+      document.getElementById("tfFalseBtn").disabled = false;
+      renderTFStats();
+    }
+
+    function answerTFQuestion(userSaidTrue) {
+      if (!currentTFQuestion || tfAnswered) return;
+      tfAnswered = true;
+
+      const isCorrect = userSaidTrue === currentTFQuestion.isTrue;
+      state.tfStats.total += 1;
+      if (isCorrect) {
+        state.tfStats.score += 1;
+        state.tfStats.streak += 1;
+      } else {
+        state.tfStats.streak = 0;
+      }
+      saveState();
+      renderTFStats();
+
+      document.getElementById("tfTrueBtn").disabled = true;
+      document.getElementById("tfFalseBtn").disabled = true;
+
+      const box = document.getElementById("tfFeedbackBox");
+      const title = document.getElementById("tfFeedbackTitle");
+      const detail = document.getElementById("tfFeedbackDetail");
+
+      box.classList.remove("hidden");
+      if (isCorrect) {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-teal-200 bg-teal-50/90 text-teal-950 space-y-2";
+        title.textContent = "정답입니다! / 答對了！";
+      } else {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 text-rose-950 space-y-2";
+        title.textContent = "아쉬워요, 틀렸습니다! / 答錯了！";
+      }
+
+      const answerLabel = currentTFQuestion.isTrue ? "맞아요 / 正確 (O)" : "틀려요 / 錯誤 (X)";
+      detail.innerHTML = `
+        <div><strong>판정 / 實際解答：</strong>${answerLabel}</div>
+        <div class="mt-1">
+          <strong>정확한 쌍 / 正確配對：</strong>
+          <span class="font-kr font-bold">${currentTFQuestion.word.ko}</span>
+          — <span class="font-semibold">${currentTFQuestion.word.zh}</span>
+          <span class="text-xs opacity-75">(#${currentTFQuestion.word.id})</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. 填寫韓語測驗邏輯 (Korean Typing Quiz)
+    // =========================================================================
+    function renderTypingStats() {
+      document.getElementById("typingCorrectCount").textContent = state.typingStats.correct;
+      document.getElementById("typingAttemptCount").textContent = state.typingStats.attempt;
+    }
+
+    function normalizeKorean(str) {
+      return (str || "").trim().replace(/\s+/g, " ");
+    }
+
+    function generateTypingQuestion() {
+      typingAnswered = false;
+      currentTypingWord = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
+
+      document.getElementById("typingWordIdTag").textContent = `單字 #${currentTypingWord.id}`;
+      document.getElementById("typingPromptChinese").textContent = currentTypingWord.zh;
+
+      const hintEl = document.getElementById("typingHintText");
+      hintEl.classList.add("hidden");
+      hintEl.textContent = "";
+
+      const input = document.getElementById("typingInput");
+      input.value = "";
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById("typingFeedbackBox").classList.add("hidden");
+      document.getElementById("typingCheckBtn").disabled = false;
+      renderTypingStats();
+    }
+
+    function showTypingHint() {
+      if (!currentTypingWord) return;
+      const cleanKo = currentTypingWord.ko;
+      const noSpaceLen = cleanKo.replace(/\s+/g, "").length;
+      const firstChar = cleanKo.charAt(0);
+      const hintEl = document.getElementById("typingHintText");
+      hintEl.textContent = `提示：共 ${cleanKo.length} 個字元（不含空白 ${noSpaceLen} 字），開頭是「${firstChar}」`;
+      hintEl.classList.remove("hidden");
+    }
+
+    function checkTypingAnswer() {
+      if (!currentTypingWord || typingAnswered) return;
+      const input = document.getElementById("typingInput");
+      const userRaw = input.value;
+      const userNorm = normalizeKorean(userRaw);
+      const targetNorm = normalizeKorean(currentTypingWord.ko);
+
+      if (!userNorm) {
+        showToast("請先輸入韓文答案再送出喔！");
+        input.focus();
+        return;
+      }
+
+      typingAnswered = true;
+      input.disabled = true;
+      document.getElementById("typingCheckBtn").disabled = true;
+
+      const isCorrect = userNorm === targetNorm;
+      state.typingStats.attempt += 1;
+      if (isCorrect) {
+        state.typingStats.correct += 1;
+      }
+      saveState();
+      renderTypingStats();
+
+      const box = document.getElementById("typingFeedbackBox");
+      const statusEl = document.getElementById("typingFeedbackStatus");
+      box.classList.remove("hidden");
+
+      if (isCorrect) {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-teal-200 bg-teal-50/90 text-teal-950 space-y-3";
+        statusEl.textContent = "✓ 拼寫完全正確！(정답입니다)";
+      } else {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-amber-200 bg-amber-50/90 text-amber-950 space-y-3";
+        statusEl.textContent = "✕ 拼寫有差異，請對照下方正確答案";
+      }
+
+      document.getElementById("typingCorrectAnswer").textContent = currentTypingWord.ko;
+      document.getElementById("typingUserAnswerDisplay").textContent = userRaw;
+      document.getElementById("typingUserAnswerDisplay").className = isCorrect
+        ? "font-kr font-bold text-teal-700"
+        : "font-kr font-bold text-rose-700";
+      document.getElementById("typingMeaningDisplay").textContent = currentTypingWord.zh;
+
+      speakKorean(currentTypingWord.ko);
+    }
+
+    // =========================================================================
+    // 8. 單字總覽渲染 (89 詞)
+    // =========================================================================
+    function renderVocabList() {
+      const keyword = (document.getElementById("vocabSearchInput").value || "").trim().toLowerCase();
+      const filter = document.getElementById("vocabFilterSelect").value;
+      const grid = document.getElementById("vocabListGrid");
+
+      const items = VOCABULARY.filter((item) => {
+        const st = state.statusMap[item.id] || "unmarked";
+        if (filter !== "all" && st !== filter) return false;
+        if (!keyword) return true;
+        return (
+          String(item.id).includes(keyword) ||
+          item.ko.toLowerCase().includes(keyword) ||
+          item.zh.toLowerCase().includes(keyword)
+        );
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            找不到符合條件的單字，請嘗試其他關鍵字或篩選條件。
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((item) => {
+          const st = state.statusMap[item.id];
+          let badgeHtml = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">未標記</span>`;
+          if (st === "mastered") {
+            badgeHtml = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-semibold">已掌握</span>`;
+          } else if (st === "review") {
+            badgeHtml = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">需複習</span>`;
+          }
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 hover:border-indigo-300 transition flex flex-col justify-between gap-3 shadow-2xs">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">#${item.id}</span>
+                ${badgeHtml}
+              </div>
+              <div>
+                <div class="text-lg font-bold text-slate-900 font-kr">${escapeHtml(item.ko)}</div>
+                <div class="text-sm text-slate-600 mt-0.5">${escapeHtml(item.zh)}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="speakKorean(${JSON.stringify(item.ko)})"
+                  class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                >
+                  🔊 發音
+                </button>
+                <button
+                  type="button"
+                  onclick="jumpToFlashcardById(${item.id})"
+                  class="text-xs font-semibold text-teal-700 hover:text-teal-900 cursor-pointer"
+                >
+                  單字卡練習 →
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function jumpToFlashcardById(wordId) {
+      state.onlyUnmastered = false;
+      const queue = getActiveCardQueue();
+      const idx = queue.findIndex((w) => w.id === wordId);
+      state.cardPos = idx >= 0 ? idx : 0;
+      state.isFlipped = false;
+      saveState();
+      setMode("flashcard");
+    }
+
+    // =========================================================================
+    // 9. 事件綁定與快捷鍵支援
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById("toastCloseBtn").addEventListener("click", () => {
+        document.getElementById("toastMessage").classList.add("hidden");
+      });
+
+      document.getElementById("dirKo2ZhBtn").addEventListener("click", () => setDirection("ko2zh"));
+      document.getElementById("dirZh2KoBtn").addEventListener("click", () => setDirection("zh2ko"));
+
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.dataset.mode));
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        state = {
+          ...structuredClone(defaultState),
+          direction: state.direction,
+          mode: state.mode
+        };
+        saveState();
+        updateHeaderUI();
+        renderFlashcard();
+        generateTFQuestion();
+        generateTypingQuestion();
+        if (state.mode === "list") renderVocabList();
+        showToast("已重設所有學習進度與測驗統計！");
+      });
+
+      // 單字卡事件
+      document.getElementById("cardFront").addEventListener("click", (e) => {
+        if (e.target.closest("#speakFrontBtn")) return;
+        flipFlashcard();
+      });
+      document.getElementById("cardBack").addEventListener("click", (e) => {
+        if (e.target.closest("#speakBackBtn") || e.target.closest("#flipBackBtn")) return;
+        flipFlashcard(false);
+      });
+      document.getElementById("flipBackBtn").addEventListener("click", () => flipFlashcard(false));
+
+      document.getElementById("speakFrontBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const queue = getActiveCardQueue();
+        speakKorean(queue[state.cardPos].ko);
+      });
+      document.getElementById("speakBackBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const queue = getActiveCardQueue();
+        speakKorean(queue[state.cardPos].ko);
+      });
+
+      document.getElementById("prevCardBtn").addEventListener("click", prevFlashcard);
+      document.getElementById("nextCardBtn").addEventListener("click", nextFlashcard);
+      document.getElementById("shuffleCardsBtn").addEventListener("click", shuffleFlashcards);
+      document.getElementById("jumpFirstBtn").addEventListener("click", () => {
+        state.cardPos = 0;
+        state.isFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("onlyUnmasteredCheck").addEventListener("change", (e) => {
+        state.onlyUnmastered = e.target.checked;
+        state.cardPos = 0;
+        state.isFlipped = false;
+        saveState();
+        renderFlashcard();
+      });
+      document.getElementById("markMasteredBtn").addEventListener("click", () => setCardStatus("mastered"));
+      document.getElementById("markReviewBtn").addEventListener("click", () => setCardStatus("review"));
+
+      // 雙語是非題事件
+      document.getElementById("tfTrueBtn").addEventListener("click", () => answerTFQuestion(true));
+      document.getElementById("tfFalseBtn").addEventListener("click", () => answerTFQuestion(false));
+      document.getElementById("tfNextBtn").addEventListener("click", generateTFQuestion);
+      document.getElementById("tfSpeakBtn").addEventListener("click", () => {
+        if (currentTFQuestion) speakKorean(currentTFQuestion.displayedKo);
+      });
+
+      // 填寫韓語事件
+      document.getElementById("typingHintBtn").addEventListener("click", showTypingHint);
+      document.getElementById("typingCheckBtn").addEventListener("click", checkTypingAnswer);
+      document.getElementById("typingNextBtn").addEventListener("click", generateTypingQuestion);
+      document.getElementById("typingSkipBtn").addEventListener("click", generateTypingQuestion);
+      document.getElementById("clearTypingBtn").addEventListener("click", () => {
+        const input = document.getElementById("typingInput");
+        if (!input.disabled) {
+          input.value = "";
+          input.focus();
+        }
+      });
+      document.getElementById("insertSpaceBtn").addEventListener("click", () => {
+        const input = document.getElementById("typingInput");
+        if (input.disabled) return;
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? input.value.length;
+        input.value = input.value.slice(0, start) + " " + input.value.slice(end);
+        input.focus();
+        input.setSelectionRange(start + 1, start + 1);
+      });
+      document.getElementById("typingSpeakAnswerBtn").addEventListener("click", () => {
+        if (currentTypingWord) speakKorean(currentTypingWord.ko);
+      });
+      document.getElementById("typingInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!typingAnswered) {
+            checkTypingAnswer();
+          } else {
+            generateTypingQuestion();
+          }
+        }
+      });
+
+      // 單字總覽搜尋與篩選
+      document.getElementById("vocabSearchInput").addEventListener("input", renderVocabList);
+      document.getElementById("vocabFilterSelect").addEventListener("change", renderVocabList);
+
+      // 全域快捷鍵
+      document.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        const isTypingInInput = activeTag === "input" || activeTag === "select" || activeTag === "textarea";
+
+        if (state.mode === "flashcard" && !isTypingInInput) {
+          if (e.code === "Space") {
+            e.preventDefault();
+            flipFlashcard();
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            nextFlashcard();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            prevFlashcard();
+          }
+        } else if (state.mode === "tf" && !isTypingInInput) {
+          const key = e.key.toLowerCase();
+          if (!tfAnswered && (key === "o" || key === "1")) {
+            e.preventDefault();
+            answerTFQuestion(true);
+          } else if (!tfAnswered && (key === "x" || key === "2")) {
+            e.preventDefault();
+            answerTFQuestion(false);
+          } else if (tfAnswered && (e.key === "Enter" || e.code === "Space")) {
+            e.preventDefault();
+            generateTFQuestion();
+          }
+        }
+      });
+    }
+
+    // 初始化應用程式
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      updateHeaderUI();
+      renderFlashcard();
+      generateTFQuestion();
+      generateTypingQuestion();
+      if (state.mode === "list") {
+        renderVocabList();
+      }
+    });
+  </script>
+</body>
+</html>
