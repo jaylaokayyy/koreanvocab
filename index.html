@@ -127,14 +127,14 @@
               type="button"
               class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs"
             >
-              考中文 <span class="opacity-85 font-normal">(看韓文猜中文)</span>
+              考中文 <span class="opacity-85 font-normal">(看韓文答中文)</span>
             </button>
             <button
               id="dirZh2KoBtn"
               type="button"
               class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900"
             >
-              考韓語 <span class="opacity-85 font-normal">(看中文猜韓文)</span>
+              考韓語 <span class="opacity-85 font-normal">(看中文答韓文)</span>
             </button>
           </div>
         </div>
@@ -225,32 +225,20 @@
             class="backface-hidden bg-white rounded-3xl border-2 border-slate-200/90 shadow-lg p-6 sm:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[350px] hover:border-indigo-300 transition"
           >
             <div class="flex items-center justify-between gap-2">
-              <span id="cardNumTag" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
-                #1
-              </span>
-              <span id="cardFrontRoleTag" class="text-xs font-semibold text-slate-400">
-                韓文題目・點擊卡片翻面
-              </span>
-            </div>
+            <span id="cardNumTag" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              #1
+            </span>
+            <span id="cardFrontRoleTag" class="text-xs font-semibold text-slate-400">
+              看韓文答中文・點擊卡片翻面
+            </span>
+          </div>
 
-            <div class="my-auto text-center py-6">
-              <div id="cardFrontText" class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight break-words leading-snug">
-                무선 연결
-              </div>
-              <div id="cardFrontSub" class="mt-3 text-xs sm:text-sm text-slate-400">
-                點擊卡片查看中文意思（快捷鍵：Space）
-              </div>
+          <div class="my-auto text-center py-6">
+            <div id="cardFrontText" class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight break-words leading-snug">
+              무선 연결
             </div>
-
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-              <button
-                id="speakFrontBtn"
-                type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition cursor-pointer"
-              >
-                <span>🔊 發音 (ko-KR)</span>
-              </button>
-              <span class="text-xs text-slate-400">按 Space 翻面</span>
+            <div id="cardFrontSub" class="mt-3 text-xs sm:text-sm text-slate-400">
+              點擊卡片查看中文意思（快捷鍵：Space）
             </div>
           </div>
 
@@ -556,14 +544,14 @@
             <div>
               <span class="text-slate-500">你的輸入：</span>
               <span id="typingUserAnswerDisplay" class="font-kr font-semibold"></span>
-            </div>
-            <div>
-              <span class="text-slate-500">中文釋義：</span>
-              <span id="typingMeaningDisplay" class="font-medium text-indigo-800"></span>
-            </div>
-          </div>
-
-          <div class="flex justify-end">
+          <div class="flex justify-end gap-2.5 flex-wrap">
+            <button
+              id="typingRetryBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-sm font-semibold transition cursor-pointer"
+            >
+              ↺ 再答一次
+            </button>
             <button
               id="typingNextBtn"
               type="button"
@@ -741,6 +729,8 @@
 
     let currentTypingWord = null;
     let typingAnswered = false;
+    let isComposingHangul = false;
+    let currentAttemptCounted = false;
 
     function loadState() {
       try {
@@ -850,7 +840,7 @@
       updateHeaderUI();
       renderFlashcard();
       generateTFQuestion();
-      showToast(newDir === "ko2zh" ? "已切換為「考中文（看韓文猜中文）」" : "已切換為「考韓語（看中文猜韓文）」");
+      showToast(newDir === "ko2zh" ? "已切換為「考中文（看韓文答中文）」" : "已切換為「考韓語（看中文答韓文）」");
     }
 
     function setMode(newMode) {
@@ -915,7 +905,7 @@
       document.getElementById("cardBackNumTag").textContent = `#${word.id}・解答`;
 
       if (state.direction === "ko2zh") {
-        document.getElementById("cardFrontRoleTag").textContent = "看韓文猜中文・點擊翻面";
+        document.getElementById("cardFrontRoleTag").textContent = "看韓文答中文・點擊翻面";
         document.getElementById("cardFrontText").textContent = word.ko;
         document.getElementById("cardFrontText").className = "text-3xl sm:text-5xl font-bold text-slate-900 font-kr tracking-tight break-words leading-snug";
         document.getElementById("cardFrontSub").textContent = "點擊卡片查看中文釋義（快捷鍵：Space）";
@@ -924,7 +914,7 @@
         document.getElementById("cardBackMainText").textContent = word.zh;
         document.getElementById("cardBackSecondaryText").textContent = `韓文：${word.ko}`;
       } else {
-        document.getElementById("cardFrontRoleTag").textContent = "看中文猜韓文・點擊翻面";
+        document.getElementById("cardFrontRoleTag").textContent = "看中文答韓文・點擊翻面";
         document.getElementById("cardFrontText").textContent = word.zh;
         document.getElementById("cardFrontText").className = "text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight break-words leading-snug";
         document.getElementById("cardFrontSub").textContent = "點擊卡片查看韓文答案（快捷鍵：Space）";
@@ -997,14 +987,124 @@
       const baseWord = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
       const isTrue = Math.random() < 0.5;
 
-      let displayedZh = baseWord.zh;
+      let shownKo = baseWord.ko;
+      let shownZh = baseWord.zh;
+      let koOwnerWord = baseWord;
+      let zhOwnerWord = baseWord;
+
       if (!isTrue) {
         let distractor = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
-        while (distractor.id === baseWord.id || distractor.zh === baseWord.zh) {
+        while (distractor.id === baseWord.id || distractor.zh === baseWord.zh || distractor.ko === baseWord.ko) {
           distractor = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
         }
-        displayedZh = distractor.zh;
+
+        if (state.direction === "ko2zh") {
+          // 考中文情境：保留韓文題目，替換成錯誤的中文選項
+          shownKo = baseWord.ko;
+          shownZh = distractor.zh;
+          koOwnerWord = baseWord;
+          zhOwnerWord = distractor;
+        } else {
+          // 考韓語情境：保留中文題目，替換成錯誤的韓文選項
+          shownKo = distractor.ko;
+          shownZh = baseWord.zh;
+          koOwnerWord = distractor;
+          zhOwnerWord = baseWord;
+        }
       }
+
+      currentTFQuestion = {
+        word: baseWord,
+        koOwnerWord,
+        zhOwnerWord,
+        displayedKo: shownKo,
+        displayedZh: shownZh,
+        isTrue
+      };
+
+      document.getElementById("tfDirectionBadge").textContent =
+        state.direction === "ko2zh"
+          ? "한국어 → 중국어 / 考中文（看韓文答中文）"
+          : "중국어 → 한국어 / 考韓語（看中文答韓文）";
+      document.getElementById("tfKoreanWord").textContent = currentTFQuestion.displayedKo;
+      document.getElementById("tfChineseMeaning").textContent = currentTFQuestion.displayedZh;
+
+      document.getElementById("tfFeedbackBox").classList.add("hidden");
+      document.getElementById("tfTrueBtn").disabled = false;
+      document.getElementById("tfFalseBtn").disabled = false;
+      renderTFStats();
+    }
+
+    function answerTFQuestion(userSaidTrue) {
+      if (!currentTFQuestion || tfAnswered) return;
+      tfAnswered = true;
+
+      const isCorrect = userSaidTrue === currentTFQuestion.isTrue;
+      state.tfStats.total += 1;
+      if (isCorrect) {
+        state.tfStats.score += 1;
+        state.tfStats.streak += 1;
+      } else {
+        state.tfStats.streak = 0;
+      }
+      saveState();
+      renderTFStats();
+
+      document.getElementById("tfTrueBtn").disabled = true;
+      document.getElementById("tfFalseBtn").disabled = true;
+
+      const box = document.getElementById("tfFeedbackBox");
+      const title = document.getElementById("tfFeedbackTitle");
+      const detail = document.getElementById("tfFeedbackDetail");
+
+      box.classList.remove("hidden");
+      if (isCorrect) {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-teal-200 bg-teal-50/90 text-teal-950 space-y-2";
+        title.textContent = "정답입니다! / 答對了！";
+      } else {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 text-rose-950 space-y-2";
+        title.textContent = "아쉬워요, 틀렸습니다! / 答錯了！";
+      }
+
+      if (currentTFQuestion.isTrue) {
+        detail.innerHTML = `
+          <div><strong>판정 / 實際解答：</strong>맞아요 / 正確 (O)</div>
+          <div class="mt-1">
+            <strong>일치하는 쌍 / 正確配對：</strong>
+            <span class="font-kr font-bold">${escapeHtml(currentTFQuestion.displayedKo)}</span>
+            — <span class="font-semibold">${escapeHtml(currentTFQuestion.displayedZh)}</span>
+            <span class="text-xs opacity-75">(#${currentTFQuestion.word.id})</span>
+          </div>
+        `;
+      } else {
+        const koWord = currentTFQuestion.koOwnerWord;
+        const zhWord = currentTFQuestion.zhOwnerWord;
+        detail.innerHTML = `
+          <div><strong>판정 / 實際解答：</strong>틀려요 / 錯誤 (X) — 兩個詞語不匹配</div>
+          <div class="mt-2.5 bg-white/90 rounded-xl p-3.5 border border-rose-200/80 space-y-2 text-slate-800">
+            <div class="text-xs font-bold text-rose-700">
+              두 단어의 정확한 의미 / 兩個正確單字詳解：
+            </div>
+            <div class="leading-relaxed">
+              <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold text-xs mr-1">1. 韓文詞彙</span>
+              <span class="font-kr font-bold text-slate-900">${escapeHtml(koWord.ko)}</span>
+              <span class="text-slate-400 mx-1">→</span>
+              <span class="text-xs text-slate-500">정확한 중국어 / 正確中文：</span>
+              <strong class="text-teal-700">${escapeHtml(koWord.zh)}</strong>
+              <span class="text-xs text-slate-400">(#${koWord.id})</span>
+            </div>
+            <div class="leading-relaxed pt-1.5 border-t border-slate-100">
+              <span class="inline-block px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-bold text-xs mr-1">2. 中文釋義</span>
+              <strong class="text-slate-900">${escapeHtml(zhWord.zh)}</strong>
+              <span class="text-slate-400 mx-1">→</span>
+              <span class="text-xs text-slate-500">해당 한국어 / 對應韓文：</span>
+              <span class="font-kr font-bold text-indigo-700">${escapeHtml(zhWord.ko)}</span>
+              <span class="text-xs text-slate-400">(#${zhWord.id})</span>
+            </div>
+          </div>
+        `;
+      }
+    }
 
       currentTFQuestion = {
         word: baseWord,
@@ -1083,6 +1183,7 @@
 
     function generateTypingQuestion() {
       typingAnswered = false;
+      currentAttemptCounted = false;
       currentTypingWord = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
 
       document.getElementById("typingWordIdTag").textContent = `單字 #${currentTypingWord.id}`;
@@ -1100,6 +1201,19 @@
       document.getElementById("typingFeedbackBox").classList.add("hidden");
       document.getElementById("typingCheckBtn").disabled = false;
       renderTypingStats();
+    }
+
+    function retryTypingQuestion() {
+      if (!currentTypingWord) return;
+      typingAnswered = false;
+      const input = document.getElementById("typingInput");
+      input.value = "";
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById("typingCheckBtn").disabled = false;
+      document.getElementById("typingFeedbackBox").classList.add("hidden");
+      showToast("已重設本題，請再答一次！");
     }
 
     function showTypingHint() {
@@ -1130,12 +1244,15 @@
       document.getElementById("typingCheckBtn").disabled = true;
 
       const isCorrect = userNorm === targetNorm;
-      state.typingStats.attempt += 1;
-      if (isCorrect) {
-        state.typingStats.correct += 1;
+      if (!currentAttemptCounted) {
+        currentAttemptCounted = true;
+        state.typingStats.attempt += 1;
+        if (isCorrect) {
+          state.typingStats.correct += 1;
+        }
+        saveState();
+        renderTypingStats();
       }
-      saveState();
-      renderTypingStats();
 
       const box = document.getElementById("typingFeedbackBox");
       const statusEl = document.getElementById("typingFeedbackStatus");
@@ -1146,7 +1263,7 @@
         statusEl.textContent = "✓ 拼寫完全正確！(정답입니다)";
       } else {
         box.className = "rounded-2xl p-4 sm:p-5 border border-amber-200 bg-amber-50/90 text-amber-950 space-y-3";
-        statusEl.textContent = "✕ 拼寫有差異，請對照下方正確答案";
+        statusEl.textContent = "✕ 拼寫有差異，可按「再答一次」重新作答或前往下一題";
       }
 
       document.getElementById("typingCorrectAnswer").textContent = currentTypingWord.ko;
@@ -1328,6 +1445,7 @@
       // 填寫韓語事件
       document.getElementById("typingHintBtn").addEventListener("click", showTypingHint);
       document.getElementById("typingCheckBtn").addEventListener("click", checkTypingAnswer);
+      document.getElementById("typingRetryBtn").addEventListener("click", retryTypingQuestion);
       document.getElementById("typingNextBtn").addEventListener("click", generateTypingQuestion);
       document.getElementById("typingSkipBtn").addEventListener("click", generateTypingQuestion);
       document.getElementById("clearTypingBtn").addEventListener("click", () => {
@@ -1349,8 +1467,15 @@
       document.getElementById("typingSpeakAnswerBtn").addEventListener("click", () => {
         if (currentTypingWord) speakKorean(currentTypingWord.ko);
       });
-      document.getElementById("typingInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
+      const typingInputEl = document.getElementById("typingInput");
+      typingInputEl.addEventListener("compositionstart", () => {
+        isComposingHangul = true;
+      });
+      typingInputEl.addEventListener("compositionend", () => {
+        isComposingHangul = false;
+      });
+      typingInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !isComposingHangul && !e.isComposing) {
           e.preventDefault();
           if (!typingAnswered) {
             checkTypingAnswer();
